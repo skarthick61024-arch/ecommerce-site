@@ -1,0 +1,166 @@
+.offers {
+  width: 80%;
+  height: 70vh;
+  margin: 100px auto;
+  background: linear-gradient(135deg, #fde1ff 0%, #e1ffea 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 100px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* Add a soft glowing gradient overlay for dynamic effect */
+.offers::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 65, 65, 0.1), transparent 70%);
+  animation: gradientMove 12s linear infinite;
+  z-index: 0;
+}
+
+@keyframes gradientMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, 40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Left content styling */
+.offers-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+  padding-right: 40px;
+}
+
+.offers-left h1 {
+  font-size: 64px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  color: #171717;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ff4141, #ff7676);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.offers-left p {
+  font-size: 20px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.offers-left button {
+  width: 220px;
+  height: 60px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff4141, #ff7676);
+  color: #ffffff;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255, 65, 65, 0.3);
+  transition: all 0.3s ease;
+}
+
+.offers-left button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 65, 65, 0.4);
+}
+
+/* Right side image or promo graphic */
+.offers-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+}
+
+.offers-right img {
+  width: 90%;
+  max-width: 450px;
+  height: auto;
+  animation: floatImg 3s ease-in-out infinite;
+}
+
+@keyframes floatImg {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Hover glow for entire section */
+.offers:hover {
+  box-shadow: 0 10px 40px rgba(255, 65, 65, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .offers {
+    flex-direction: column;
+    height: auto;
+    text-align: center;
+    padding: 60px 40px;
+  }
+
+  .offers-left {
+    padding: 0;
+  }
+
+  .offers-left h1 {
+    font-size: 42px;
+  }
+
+  .offers-left p {
+    font-size: 18px;
+  }
+
+  .offers-right {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .offers-left h1 {
+    font-size: 32px;
+  }
+
+  .offers-left p {
+    font-size: 16px;
+  }
+
+  .offers-left button {
+    width: 180px;
+    height: 50px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,360 @@
+/* Breadcrum.css */
+
+/* Main Breadcrumb Container */
+.breadcrum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 40px;
+  margin: 20px auto;
+  max-width: 1400px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  overflow-x: auto;
+  white-space: nowrap;
+  position: relative;
+  animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient overlay for long breadcrumbs */
+.breadcrum::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    transparent 95%, 
+    #f5f7fa 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.breadcrum:hover::before {
+  opacity: 1;
+}
+
+/* Breadcrumb Text Items */
+.breadcrum-item {
+  color: #666;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  padding: 5px 10px;
+  border-radius: 6px;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+.breadcrum-item:hover {
+  color: #ff4141;
+  background: rgba(255, 65, 65, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Active/Current Item */
+.breadcrum-item.active {
+  color: #333;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(255, 65, 65, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+  pointer-events: none;
+}
+
+/* Arrow Icon */
+.breadcrum img {
+  width: 12px;
+  height: 12px;
+  margin: 0 8px;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  animation: arrowSlide 0.5s ease;
+}
+
+@keyframes arrowSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 0.4;
+    transform: translateX(0);
+  }
+}
+
+.breadcrum:hover img {
+  opacity: 0.6;
+}
+
+/* Hover effect for arrow when hovering on breadcrumb items */
+.breadcrum-item:hover + img {
+  transform: translateX(3px);
+  opacity: 0.8;
+}
+
+/* Custom Scrollbar */
+.breadcrum::-webkit-scrollbar {
+  height: 4px;
+}
+
+.breadcrum::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.breadcrum::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #ff4141, #ff6b6b);
+  border-radius: 2px;
+}
+
+.breadcrum::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #ff6b6b, #ff4141);
+}
+
+/* Alternative Style 1: Pills Style */
+.breadcrum.pills {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 15px 30px;
+}
+
+.breadcrum.pills .breadcrum-item {
+  background: #f5f5f5;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.breadcrum.pills .breadcrum-item:hover {
+  background: #ff4141;
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 65, 65, 0.3);
+}
+
+.breadcrum.pills .breadcrum-item.active {
+  background: linear-gradient(135deg, #ff4141 0%, #ff6b6b 100%);
+  color: white;
+}
+
+/* Alternative Style 2: Minimal Style */
+.breadcrum.minimal {
+  background: transparent;
+  padding: 15px 40px;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.breadcrum.minimal .breadcrum-item {
+  color: #999;
+  font-size: 14px;
+  padding: 0;
+}
+
+.breadcrum.minimal .breadcrum-item:hover {
+  color: #ff4141;
+  background: transparent;
+  transform: none;
+}
+
+.breadcrum.minimal .breadcrum-item.active {
+  color: #333;
+  background: transparent;
+  font-weight: 600;
+}
+
+/* Alternative Style 3: Dark Theme */
+.breadcrum.dark {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.breadcrum.dark .breadcrum-item {
+  color: #bdc3c7;
+}
+
+.breadcrum.dark .breadcrum-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.breadcrum.dark .breadcrum-item.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.breadcrum.dark img {
+  filter: brightness(2);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .breadcrum {
+    margin: 15px 20px;
+    padding: 18px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .breadcrum {
+    padding: 15px 20px;
+    font-size: 14px;
+    gap: 5px;
+    margin: 10px;
+    border-radius: 8px;
+  }
+  
+  .breadcrum img {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+  }
+  
+  .breadcrum-item {
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrum {
+    padding: 12px 15px;
+    font-size: 13px;
+    margin: 10px 5px;
+    gap: 3px;
+  }
+  
+  .breadcrum img {
+    width: 8px;
+    height: 8px;
+    margin: 0 3px;
+  }
+  
+  .breadcrum-item {
+    padding: 3px 6px;
+    letter-spacing: 0;
+  }
+  
+  /* Hide intermediate items on very small screens */
+  .breadcrum-item:not(:first-child):not(:last-child):not(:nth-last-child(2)) {
+    display: none;
+  }
+  
+  .breadcrum-item:not(:first-child):not(:last-child):not(:nth-last-child(2)) + img {
+    display: none;
+  }
+}
+
+/* Loading Animation */
+.breadcrum.loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Tooltip for truncated text */
+.breadcrum-item[title] {
+  position: relative;
+}
+
+.breadcrum-item[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  margin-bottom: 5px;
+  animation: tooltipFadeIn 0.3s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .breadcrum {
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    padding: 10px;
+  }
+  
+  .breadcrum img {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Accessibility - Focus States */
+.breadcrum-item:focus {
+  outline: 2px solid #ff4141;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Animation for page load */
+.breadcrum > * {
+  animation: breadcrumbItemSlide 0.5s ease forwards;
+  opacity: 0;
+}
+
+.breadcrum > *:nth-child(1) { animation-delay: 0.1s; }
+.breadcrum > *:nth-child(2) { animation-delay: 0.15s; }
+.breadcrum > *:nth-child(3) { animation-delay: 0.2s; }
+.breadcrum > *:nth-child(4) { animation-delay: 0.25s; }
+.breadcrum > *:nth-child(5) { animation-delay: 0.3s; }
+.breadcrum > *:nth-child(6) { animation-delay: 0.35s; }
+.breadcrum > *:nth-child(7) { animation-delay: 0.4s; }
+
+@keyframes breadcrumbItemSlide {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}

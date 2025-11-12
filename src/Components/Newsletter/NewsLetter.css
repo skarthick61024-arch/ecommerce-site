@@ -1,0 +1,216 @@
+/* ===== Newsletter Base ===== */
+.newsletter {
+  position: relative;
+  background: linear-gradient(180deg, #fde1ff, #e1ffea22 60%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  gap: 25px;
+  font-family: "Poppins", sans-serif;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+/* ===== Background Animation Overlay ===== */
+.newsletter::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 65, 65, 0.12),
+    transparent 70%
+  );
+  z-index: 0;
+  animation: floatGlow 10s linear infinite;
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(50px, 50px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ===== Fade Up Animation ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Animated Gradient Shift ===== */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== Heading ===== */
+.newsletter h1 {
+  font-size: 44px;
+  font-weight: 700;
+  color: #171717;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1.3s ease-in-out;
+}
+
+/* Decorative underline pulse */
+.newsletter h1::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background-color: #ff4141;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  animation: underlinePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes underlinePulse {
+  0% {
+    width: 80px;
+    background-color: #ff4141;
+  }
+  100% {
+    width: 180px;
+    background-color: #ff7676;
+  }
+}
+
+/* ===== Description Text ===== */
+.newsletter p {
+  font-size: 18px;
+  color: #444;
+  max-width: 680px;
+  line-height: 1.7;
+  z-index: 2;
+  opacity: 0.9;
+  animation: fadeIn 1.4s ease;
+}
+
+/* ===== Input + Button Container ===== */
+.newsletter div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+/* ===== Input Field ===== */
+.newsletter input {
+  padding: 14px 20px;
+  width: 320px;
+  border: 2px solid #ddd;
+  border-radius: 30px;
+  outline: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  background-color: #fff;
+}
+
+.newsletter input:focus {
+  border-color: #ff4141;
+  box-shadow: 0 0 10px rgba(255, 65, 65, 0.4);
+}
+
+/* ===== Subscribe Button ===== */
+.newsletter button {
+  background: linear-gradient(90deg, #ff4141, #ff7676);
+  color: #fff;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(255, 65, 65, 0.3);
+}
+
+.newsletter button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255, 65, 65, 0.4);
+  background: linear-gradient(90deg, #ff7676, #ff4141);
+}
+
+/* ===== Reusable Fade-in Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .newsletter {
+    padding: 70px 20px;
+  }
+
+  .newsletter h1 {
+    font-size: 32px;
+  }
+
+  .newsletter p {
+    font-size: 16px;
+  }
+
+  .newsletter input {
+    width: 260px;
+  }
+
+  .newsletter button {
+    padding: 12px 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .newsletter {
+    padding: 60px 15px;
+  }
+
+  .newsletter h1 {
+    font-size: 26px;
+  }
+
+  .newsletter input {
+    width: 100%;
+  }
+}
