@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { ShopContext } from "../Context/ShopContext.jsx";
-import "./CSS/ShopCategory.css";
+import "./css/ShopCategory.css";
 import { Item } from "../Components/Item/Item.jsx";
 
 export const ShopCategory = (props) => {
